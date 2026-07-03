@@ -14,7 +14,6 @@
         h2 {
             color: #2c3e50;
         }
-        /* ส่วนฟอร์มกรอกข้อมูล */
         .form-container {
             background-color: #fff;
             padding: 20px;
@@ -54,12 +53,10 @@
             cursor: pointer;
             font-weight: bold;
             font-size: 14px;
-            transition: background 0.2s;
         }
         button:hover {
             background-color: #27ae60;
         }
-        /* ส่วนตาราง */
         table {
             width: 100%;
             border-collapse: collapse;
@@ -75,16 +72,12 @@
         th {
             background-color: #34495e;
             color: white;
-            font-weight: 600;
         }
         tr {
             border-bottom: 1px solid #dddddd;
         }
         tr:nth-of-type(even) {
             background-color: #f3f3f3;
-        }
-        tr:last-of-type {
-            border-bottom: 2px solid #34495e;
         }
         .btn-delete {
             background-color: #e74c3c;
@@ -142,18 +135,15 @@
         let rowCount = 0;
 
         function addData() {
-            // ดึงค่าจาก Input
             const name = document.getElementById('name').value.trim();
             const age = document.getElementById('age').value.trim();
             const job = document.getElementById('job').value.trim();
 
-            // ตรวจสอบว่ากรอกข้อมูลครบไหม
             if (name === '' || age === '' || job === '') {
                 alert('กรุณากรอกข้อมูลให้ครบทุกช่องครับ');
                 return;
             }
 
-            // ซ่อนแถว "ยังไม่มีข้อมูล" ถ้าเป็นการเพิ่มตัวแรก
             const noDataRow = document.getElementById('noDataRow');
             if (noDataRow) {
                 noDataRow.remove();
@@ -161,8 +151,6 @@
 
             rowCount++;
             const tableBody = document.getElementById('tableBody');
-
-            // สร้างแถวใหม่ (Row)
             const row = document.createElement('tr');
 
             row.innerHTML = `
@@ -173,21 +161,17 @@
                 <td><button class="btn-delete" onclick="deleteRow(this)">ลบ</button></td>
             `;
 
-            // เพิ่มแถวเข้าไปในตาราง
             tableBody.appendChild(row);
 
-            // เคลียร์ค่าใน Input หลังกดเพิ่ม
             document.getElementById('name').value = '';
             document.getElementById('age').value = '';
             document.getElementById('job').value = '';
         }
 
         function deleteRow(button) {
-            // ลบแถวที่กด
             const row = button.parentElement.parentElement;
             row.remove();
 
-            // ถ้าลบจนหมด ให้แสดงข้อความ "ยังไม่มีข้อมูล" เหมือนเดิม
             const tableBody = document.getElementById('tableBody');
             if (tableBody.children.length === 0) {
                 tableBody.innerHTML = `
@@ -195,9 +179,8 @@
                         <td colspan="5" class="no-data">ยังไม่มีข้อมูลในตาราง</td>
                     </tr>
                 `;
-                rowCount = 0; // รีเซ็ตลำดับ
+                rowCount = 0;
             } else {
-                // อัปเดตรันเลขลำดับใหม่ให้ถูกต้องหลังจากลบ
                 updateSerialNumbers();
             }
         }
